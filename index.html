@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FA-TSHIRT | Official Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{ background:#f4f4f4; }
+
+/* ===== HEADER ===== */
+header{
+  background: transparent;          /* ❌ koi color nahi */
+  padding:22px 40px;                /* 🔥 height kam */
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(0,0,0,0.25);  /* sirf outline */
+}
+
+
+
+.logo{
+  font-family: 'Creepster', cursive;
+  font-size:38px;
+  letter-spacing:3px;
+  background: linear-gradient(
+    45deg,
+    #ff0000,
+    #ff8c00,
+    #ffd700,
+    #ff0000
+  );
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:
+    2px 2px 0 #000,
+    4px 4px 8px rgba(255,0,0,0.6),
+    -2px -2px 8px rgba(255,140,0,0.6);
+
+  cursor:pointer;
+  transition:0.4s ease;
+}
+
+
+/* SEARCH */
+.search{
+  width:520px;                 /* 🔥 aur stretch */
+  padding:12px 22px;
+  border-radius:30px;
+  border:2px solid rgba(0,0,0,0.6);   /* black outline */
+  outline:none;
+  background:rgba(255,255,255,0.85);
+  color:#000;
+  text-align:left;
+  font-size:15px;
+  transition:0.4s ease;
+}
+
+.search::placeholder{
+  color:#555;
+  font-weight:500;
+}
+
+.search:hover{
+  background:white;
+}
+
+.search:focus{
+  width:600px;                 /* focus pe aur wide */
+  border-color:black;
+}
+
+
+/*.nav a{
+  color:#000;                 /* 🔥 black font */
+  text-decoration:none;
+  margin-left:24px;
+  font-size:15px;
+  font-weight:600;
+  transition:0.3s ease;
+  position:relative;
+}
+
+.nav a:hover{
+  color:#ff3c3c;              /* hover pe red */
+}
+
+
+/* TOOLTIP */
+.nav a::after{
+  content:attr(data-tip);
+  position:absolute;
+  bottom:-35px;
+  left:50%;
+  transform:translateX(-50%) scale(0.8);
+  background:black;
+  color:white;
+  padding:5px 10px;
+  font-size:12px;
+  border-radius:4px;
+  opacity:0;
+  transition:0.3s;
+}
+.nav a:hover::after{
+  opacity:1;
+  transform:translateX(-50%) scale(1);
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:90vh;
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url("./bg.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+.hero h1,.hero p,.hero button{
+  opacity:0;
+  animation:fadeUp 1s forwards;
+}
+.hero p{animation-delay:.3s;}
+.hero button{animation-delay:.6s;}
+
+@keyframes fadeUp{
+  from{transform:translateY(30px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+.hero h1{font-size:48px;}
+.hero p{color:#ddd;font-size:18px;}
+.hero button{
+  margin-top:25px;
+  padding:14px 35px;
+  background:red;
+  border:none;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+.hero button:hover{transform:scale(1.05);}
+
+/* ===== PRODUCTS ===== */
+.products{
+  padding:60px 40px;
+  background:white;
+}
+.products h2{
+  text-align:center;
+  margin-bottom:40px;
+  font-size:28px;
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;
+}
+
+.product-card{
+  background:white;
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:.4s;
+}
+.product-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.img-box{
+  overflow:hidden;
+  border-radius:10px;
+}
+.img-box img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  transition:.6s;
+}
+.product-card:hover img{transform:scale(1.15);}
+
+.product-card h3{margin:15px 0 5px;}
+.product-card span{
+  display:block;
+  font-weight:bold;
+  margin:10px 0;
+}
+.product-card button{
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  background:black;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+.product-card button:hover{background:red;}
+
+/* ===== LOGIN ===== */
+.login-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.login-box{
+  background:white;
+  padding:30px;
+  width:320px;
+  border-radius:10px;
+  text-align:center;
+  animation:popup .4s;
+}
+@keyframes popup{
+  from{transform:scale(.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+.login-box input{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+}
+.login-box button{
+  width:100%;
+  padding:10px;
+  background:black;
+  color:white;
+  border:none;
+}
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:22px;
+  color:white;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  header{flex-direction:column;gap:15px;}
+  .search{width:100%;}
+  .hero h1{font-size:32px;}
+}.logo:hover{
+  transform:scale(1.08) rotate(-1deg);
+  text-shadow:
+    3px 3px 0 #000,
+    6px 6px 15px rgba(255,0,0,0.9),
+    -3px -3px 15px rgba(255,165,0,0.9);
+}.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+}
+
+/* ICON */
+.logo-icon{
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#00f2ff,#7cffcb);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:#000;
+  box-shadow:
+    0 0 12px rgba(0,255,255,0.8),
+    inset 0 0 6px rgba(255,255,255,0.6);
+  font-size:18px;
+}
+
+/* TEXT */
+.logo-text{
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:2px;
+  background:linear-gradient(
+    90deg,
+    #7cffcb,
+    #00f2ff,
+    #ffffff
+  );
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 2px 6px rgba(0,255,255,0.6);
+}
+
+/* HOVER = ZINDA FEEL */
+.brand:hover{
+  transform:scale(1.08);
+}
+
+.brand:hover .logo-icon{
+  box-shadow:
+    0 0 20px rgba(0,255,255,1),
+    inset 0 0 10px rgba(255,255,255,0.9);
+}/* ===== LOGIN + CART ICON ===== */
+.icon-wrap{
+  display:flex;
+  gap:28px;
+}
+
+.icon-box{
+  text-align:center;
+  cursor:pointer;
+  transition:0.35s ease;
+}
+
+.icon{
+  width:28px;
+  height:28px;
+  fill:none;
+  stroke:black;
+  stroke-width:1.8;
+}
+
+.icon-box span{
+  display:block;
+  margin-top:4px;
+  font-size:12px;
+  font-weight:600;
+  color:black;
+}
+
+.icon-box:hover{
+  transform:translateY(-4px) scale(1.1);
+}
+
+/* ===== MEN WOMEN STRIP ===== */
+.gender-strip{
+  display:flex;
+  justify-content:center;
+  gap:30px;              /* gap thoda kam */
+  margin-top:10px;
+}
+
+/* COMMON BUTTON */
+.gender-btn{
+  padding:10px 36px;     /* 🔥 chota size */
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:2px;
+  border:2px solid #000;
+  border-radius:30px;
+  cursor:pointer;
+  background:white;      /* bahar white */
+  color:black;           /* andar black text */
+  transition:0.3s ease;
+}
+
+/* DEFAULT */
+.gender-btn.men,
+.gender-btn.women{
+  background:white;
+  color:black;
+}
+
+/* ACTIVE STATE (tap ke baad) */
+.gender-btn.active{
+  background:#0066ff;    /* 🔥 blue (Bewakoof style) */
+  color:white;
+  border-color:#0066ff;
+}
+
+/* HOVER */
+.gender-btn:hover{
+  transform:translateY(-3px);
+}
+/* ===== STICKY HEADER ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  transition:0.35s ease;
+}
+
+/* scroll hone pe thoda compact look */
+header.scrolled{
+  padding:14px 40px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom:1px solid rgba(0,0,0,0.35);
+}
+.cart-count{
+  position:absolute;
+  top:-6px;
+  right:-10px;
+  background:#007bff;
+  color:white;
+  font-size:11px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+.icon-box{
+  position:relative;
+}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:20px;
+}
+
+@media(max-width:1200px){
+  .product-grid{grid-template-columns:repeat(5,1fr);}
+}
+@media(max-width:768px){
+  .product-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+.slider{
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  padding-bottom:10px;
+}
+
+.slider::-webkit-scrollbar{
+  height:6px;
+}
+.slider::-webkit-scrollbar-thumb{
+  background:#bbb;
+  border-radius:10px;
+}
+
+.slider-track{
+  display:flex;
+  gap:30px;
+}
+
+/* 🔥 PRODUCT SIZE SAME AS BEFORE */
+.slider-track .product-card{
+  min-width:260px;   /* 👈 yahi magic */
+  flex-shrink:0;
+}.slider-wrap{position:relative;margin-bottom:60px;}
+
+.arrow{
+  position:absolute;
+  top:45%;
+  transform:translateY(-50%);
+  background:white;
+  border:1px solid #000;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:22px;
+  z-index:10;
+}
+
+.arrow.left{left:-20px;}
+.arrow.right{right:-20px;}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#000;
+  color:#fff;
+  padding:60px 40px 20px;
+}
+
+.footer-top{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:40px;
+  margin-bottom:40px;
+}
+
+.footer-col h3{
+  font-size:22px;
+  margin-bottom:15px;
+  letter-spacing:2px;
+}
+
+.footer-col h4{
+  font-size:14px;
+  margin-bottom:15px;
+  letter-spacing:2px;
+}
+
+.footer-col p{
+  font-size:13px;
+  color:#aaa;
+  line-height:1.6;
+}
+
+.footer-col a{
+  display:block;
+  text-decoration:none;
+  color:#aaa;
+  font-size:13px;
+  margin-bottom:10px;
+  transition:0.3s;
+}
+
+.footer-col a:hover{
+  color:#fff;
+  transform:translateX(4px);
+}
+
+.social a{
+  display:inline-block;
+  margin-right:15px;
+}
+
+.footer-bottom{
+  border-top:1px solid #222;
+  padding-top:15px;
+  text-align:center;
+  font-size:12px;
+  color:#777;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <!-- BRAND -->
+  <div class="brand">
+    <div class="logo-icon">FA</div>
+    <div class="logo-text">FATSHIRT</div>
+  </div>
+
+  <!-- SEARCH + MEN WOMEN -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+
+    <input class="search" placeholder="Search for products, brands & more">
+
+    <!-- MEN WOMEN STRIP (SEARCH KE NICHE) -->
+    <div class="gender-strip">
+      <button class="gender-btn men">MEN</button>
+      <button class="gender-btn women">WOMEN</button>
+    </div>
+
+  </div>
+
+  <!-- LOGIN + CART ICONS -->
+  <div class="icon-wrap">
+
+    <div class="icon-box" onclick="openLogin()">
+      <svg viewBox="0 0 24 24" class="icon">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20c1.5-4 14.5-4 16 0"></path>
+      </svg>
+      <span>Login</span>
+    </div>
+
+    <div class="icon-box" id="cartBtn">
+  <!-- BAG ICON -->
+  <svg class="icon" viewBox="0 0 24 24">
+    <path d="M6 2l1 4h10l1-4H6z"/>
+    <path d="M4 6h16l-1.5 14h-13L4 6z"/>
+  </svg>
+  <span>Cart</span>
+  <div class="cart-count" id="cartCount">0</div>
+</div>
+
+
+  </div>
+
+</header>
+
+
+<section class="hero">
+  <h1>WEAR YOUR ATTITUDE</h1>
+  <p>Premium T-Shirts at Affordable Prices</p>
+  <button>SHOP NOW</button>
+</section>
+
+<section class="products">
+
+  <!-- 1 -->
+  <h2>Trending T-Shirts</h2>
+  <div class="slider-wrap">
+    <button class="arrow left" onclick="slideLeft('s1')">‹</button>
+    <div class="slider" id="s1"><div class="slider-track"></div></div>
+    <button class="arrow right" onclick="slideRight('s1')">›</button>
+  </div>
+
+  <!-- 2 -->
+  <h2>Boxy Fit</h2>
+  <div class="slider-wrap">
+    <button class="arrow left" onclick="slideLeft('s2')">‹</button>
+    <div class="slider" id="s2"><div class="slider-track"></div></div>
+    <button class="arrow right" onclick="slideRight('s2')">›</button>
+  </div>
+
+  <!-- 3 -->
+  <h2>New Arrivals</h2>
+  <div class="slider-wrap">
+    <button class="arrow left" onclick="slideLeft('s3')">‹</button>
+    <div class="slider" id="s3"><div class="slider-track"></div></div>
+    <button class="arrow right" onclick="slideRight('s3')">›</button>
+  </div>
+
+  <!-- 4 -->
+  <h2>Jeans</h2>
+  <div class="slider-wrap">
+    <button class="arrow left" onclick="slideLeft('s4')">‹</button>
+    <div class="slider" id="s4"><div class="slider-track"></div></div>
+    <button class="arrow right" onclick="slideRight('s4')">›</button>
+  </div>
+
+  <!-- 5 -->
+  <h2>Customer's Choice</h2>
+  <div class="slider-wrap">
+    <button class="arrow left" onclick="slideLeft('s5')">‹</button>
+    <div class="slider" id="s5"><div class="slider-track"></div></div>
+    <button class="arrow right" onclick="slideRight('s5')">›</button>
+  </div>
+
+</section>
+
+
+
+<div class="login-modal" id="loginModal">
+  <div class="close-btn" onclick="closeLogin()">✖</div>
+  <div class="login-box">
+    <h2>Login</h2>
+    <input placeholder="Email or Phone">
+    <input placeholder="Password">
+    <button>Login</button>
+  </div>
+</div>
+
+<script>
+/* ================= LOGIN POPUP ================= */
+const loginModal = document.getElementById("loginModal");
+function openLogin(){ loginModal.style.display="flex"; }
+function closeLogin(){ loginModal.style.display="none"; }
+loginModal.addEventListener("click",e=>{
+  if(e.target===loginModal) closeLogin();
+});
+
+/* ================= STICKY HEADER ================= */
+const header=document.querySelector("header");
+window.addEventListener("scroll",()=>{
+  header.classList.toggle("scrolled",window.scrollY>40);
+});
+
+/* ================= MEN / WOMEN ================= */
+document.querySelectorAll(".gender-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".gender-btn")
+      .forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+});
+
+/* ================= PRODUCT LOADER ================= */
+const PRICE = 299;
+
+function loadRange(sliderId,start,end){
+  const track=document.querySelector(`#${sliderId} .slider-track`);
+  for(let i=start;i<=end;i++){
+    track.innerHTML+=`
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/image${i}.jpg">
+        </div>
+        <h3>Product ${i}</h3>
+        <span>₹${PRICE}</span>
+        <button class="addCartBtn">ADD TO CART</button>
+      </div>`;
+  }
+}
+
+/* 🔥 RANGES (YAHI MAGIC HAI) */
+loadRange("s1",1,40);
+loadRange("s2",41,80);
+loadRange("s3",81,120);
+loadRange("s4",121,160);
+loadRange("s5",161,200);
+
+/* ================= SLIDER ARROWS ================= */
+function slideLeft(id){
+  document.getElementById(id).scrollLeft-=320;
+}
+function slideRight(id){
+  document.getElementById(id).scrollLeft+=320;
+}
+
+/* ================= ADD TO CART ================= */
+let cartCount=0;
+const cartCountEl=document.getElementById("cartCount");
+
+document.addEventListener("click",e=>{
+  if(e.target.classList.contains("addCartBtn")){
+    cartCount++;
+    cartCountEl.innerText=cartCount;
+    e.target.innerText="ADDED ✓";
+    e.target.style.background="#007bff";
+    setTimeout(()=>{
+      e.target.innerText="ADD TO CART";
+      e.target.style.background="black";
+    },900);
+  }
+});
+
+/* ================= CART CLICK ================= */
+document.getElementById("cartBtn").onclick=()=>{
+  alert(cartCount?`Items in cart: ${cartCount}`:"Your cart is empty 🛒");
+};
+</script>
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <div class="footer-col">
+      <h3>FA-TSHIRT</h3>
+      <p>
+        FA-TSHIRT is a modern streetwear brand delivering
+        premium quality clothing at affordable prices.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>SHOP</h4>
+      <a href="#">Men</a>
+      <a href="#">Women</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Trending</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>HELP & SUPPORT</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <a href="#">About Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 FA-TSHIRT. All Rights Reserved.
+  </div>
+
+</footer>
+
+
+
+
+
+</body>
+</html>
